@@ -38,7 +38,7 @@ export function grayscale(input: ImageData): ImageData {
     out.data[i] = v;
     out.data[i + 1] = v;
     out.data[i + 2] = v;
-    out.data[i + 3] = 255;
+    out.data[i + 3] = input.data[i + 3];
   }
   return out;
 }
@@ -51,7 +51,7 @@ export function binary(input: ImageData, threshold = 128): ImageData {
     out.data[i] = v;
     out.data[i + 1] = v;
     out.data[i + 2] = v;
-    out.data[i + 3] = 255;
+    out.data[i + 3] = gray.data[i + 3];
   }
   return out;
 }
